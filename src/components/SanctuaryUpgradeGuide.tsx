@@ -146,7 +146,7 @@ export const SanctuaryUpgradeGuide: React.FC = () => {
   const copyRangeSummary = () => {
     const text = `ПРОКАЧКА СВЯТИЛИЩА (${currentLevel} ➔ ${targetLevel} УРОВЕНЬ):
 Зерно: ${formatCompactNumber(rangeCalculation.grain)} (${formatExactNumber(rangeCalculation.grain)})
-Дерево: ${formatCompactNumber(rangeCalculation.wood)} (${formatExactNumber(rangeCalculation.wood)})
+Древесина: ${formatCompactNumber(rangeCalculation.wood)} (${formatExactNumber(rangeCalculation.wood)})
 Трава: ${formatCompactNumber(rangeCalculation.herb)} (${formatExactNumber(rangeCalculation.herb)})
 Требуемые звезды на ${targetLevel} ур: ${rangeCalculation.targetStars || "—"}
 
@@ -182,7 +182,7 @@ ${SANCTUARY_LEVELS.find((l) => l.level === targetLevel)?.rawBuildings || "нет
               <span className="text-xs sm:text-base font-extrabold text-amber-900">4.77 млрд</span>
             </div>
             <div className="text-center p-2 sm:p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
-              <span className="block text-[10px] font-mono text-emerald-800 font-bold uppercase">Дерево</span>
+              <span className="block text-[10px] font-mono text-emerald-800 font-bold uppercase">Древесина</span>
               <span className="text-xs sm:text-base font-extrabold text-emerald-900">4.77 млрд</span>
             </div>
             <div className="text-center p-2 sm:p-2.5 rounded-xl bg-teal-50 border border-teal-200">
@@ -245,11 +245,11 @@ ${SANCTUARY_LEVELS.find((l) => l.level === targetLevel)?.rawBuildings || "нет
               <span className="text-[10px] font-mono font-bold uppercase px-1.5 py-0.2 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">
                 ГЛАВНОЕ ЗДАНИЕ
               </span>
-              <h4 className="text-sm font-bold text-slate-900">1-я Лаборатория</h4>
+              <h4 className="text-sm font-bold text-slate-900">Лаборатория</h4>
             </div>
           </div>
           <p className="text-xs text-slate-600 leading-relaxed">
-            Начиная с <strong>11 по 30 уровень</strong> Святилища, для КАЖДОГО апа обязательна <strong>1-я Лаборатория</strong> (ее уровень отстает ровно на 1 от Святилища). Держите её в постоянном улучшении!
+            Начиная с <strong>11 по 30 уровень</strong> Святилища, для КАЖДОГО апа обязательна <strong>Лаборатория</strong> (ее уровень отстает ровно на 1 от Святилища). Держите её в постоянном улучшении!
           </p>
         </div>
 
@@ -413,7 +413,7 @@ ${SANCTUARY_LEVELS.find((l) => l.level === targetLevel)?.rawBuildings || "нет
               </div>
 
               <div className="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200">
-                <span className="text-[11px] font-mono font-bold text-emerald-800 uppercase block">🪵 Дерево</span>
+                <span className="text-[11px] font-mono font-bold text-emerald-800 uppercase block">🪵 Древесина</span>
                 <div className="text-lg font-black text-emerald-950 mt-0.5">
                   {formatCompactNumber(rangeCalculation.wood)}
                 </div>
@@ -540,7 +540,7 @@ ${SANCTUARY_LEVELS.find((l) => l.level === targetLevel)?.rawBuildings || "нет
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
-                placeholder="Поиск по постройке (напр. Лаборатория, Стены, Лазарет)..."
+                placeholder="Поиск по постройке (напр. Лаборатория, Стена, Лазарет)..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full bg-white border border-slate-300 rounded-xl pl-9 pr-3 py-2 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500"
@@ -588,7 +588,7 @@ ${SANCTUARY_LEVELS.find((l) => l.level === targetLevel)?.rawBuildings || "нет
 
             const copyRowText = `Святилище ${row.level} ур:
 Зерно: ${formatExactNumber(row.grain)}
-Дерево: ${formatExactNumber(row.wood)}
+Древесина: ${formatExactNumber(row.wood)}
 Трава: ${formatExactNumber(row.herb)}
 Звезды: ${row.stars || "—"}
 Постройки: ${row.rawBuildings}`;
@@ -645,7 +645,7 @@ ${SANCTUARY_LEVELS.find((l) => l.level === targetLevel)?.rawBuildings || "нет
                   </div>
                   <div className="p-1.5 rounded-lg bg-emerald-50/70 border border-emerald-200/80">
                     <span className="block text-[9px] font-mono text-emerald-800 uppercase font-bold">
-                      🪵 Дерево
+                      🪵 Древесина
                     </span>
                     <span className="text-xs font-mono font-bold text-slate-900">
                       {exactNumbers ? formatExactNumber(row.wood) : formatCompactNumber(row.wood)}
@@ -673,8 +673,8 @@ ${SANCTUARY_LEVELS.find((l) => l.level === targetLevel)?.rawBuildings || "нет
                     </span>
                     {row.buildings.map((b, i) => {
                       const isLab = b.includes("Лаборатория");
-                      const isWall = b.includes("Стены");
-                      const isCamp = b.includes("Тренировочные");
+                      const isWall = b.includes("Стена") || b.includes("Стены");
+                      const isCamp = b.includes("Казарма") || b.includes("Полигон");
                       const isAlliance = b.includes("Зал альянса");
 
                       let badgeColor = "bg-slate-100 text-slate-800 border-slate-200";
@@ -706,7 +706,7 @@ ${SANCTUARY_LEVELS.find((l) => l.level === targetLevel)?.rawBuildings || "нет
               <tr className="bg-slate-100/80 text-slate-700 font-mono font-bold uppercase text-[11px] border-b border-slate-200">
                 <th className="py-3 px-3 sm:px-4 text-center w-16">Ур.</th>
                 <th className="py-3 px-3 sm:px-4 text-amber-800">🌾 Зерно</th>
-                <th className="py-3 px-3 sm:px-4 text-emerald-800">🪵 Дерево</th>
+                <th className="py-3 px-3 sm:px-4 text-emerald-800">🪵 Древесина</th>
                 <th className="py-3 px-3 sm:px-4 text-teal-800">🌿 Трава</th>
                 <th className="py-3 px-3 sm:px-4 text-indigo-800 text-center w-20">⭐ Звезды</th>
                 <th className="py-3 px-3 sm:px-4 text-slate-800 min-w-[260px]">Обязательные постройки</th>
@@ -721,7 +721,7 @@ ${SANCTUARY_LEVELS.find((l) => l.level === targetLevel)?.rawBuildings || "нет
 
                 const copyRowText = `Святилище ${row.level} ур:
 Зерно: ${formatExactNumber(row.grain)}
-Дерево: ${formatExactNumber(row.wood)}
+Древесина: ${formatExactNumber(row.wood)}
 Трава: ${formatExactNumber(row.herb)}
 Звезды: ${row.stars || "—"}
 Постройки: ${row.rawBuildings}`;
@@ -782,8 +782,8 @@ ${SANCTUARY_LEVELS.find((l) => l.level === targetLevel)?.rawBuildings || "нет
                         <div className="flex flex-wrap gap-1.5">
                           {row.buildings.map((b, i) => {
                             const isLab = b.includes("Лаборатория");
-                            const isWall = b.includes("Стены");
-                            const isCamp = b.includes("Тренировочные");
+                            const isWall = b.includes("Стена") || b.includes("Стены");
+                            const isCamp = b.includes("Казарма") || b.includes("Полигон");
                             const isAlliance = b.includes("Зал альянса");
 
                             let badgeColor = "bg-slate-100 text-slate-800 border-slate-200";
